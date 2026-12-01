@@ -51,10 +51,6 @@ jobs:
           find . -path ./ci-out -prune -o -path '*skin-changer-screenshots*' -type f -print -exec cp {} ci-out/screenshots/ \; || true
           find . -path ./ci-out -prune -o -path '*/run/*/logs/latest.log' -print -exec cp {} ci-out/client-latest.log \; || true
 
-      - name: Dump vanilla signatures (for mixin verification)
-        if: always()
-        run: bash tools/dump-signatures.sh ci-out/signatures.txt || true
-
       - name: Collect jar
         if: always()
         run: |
