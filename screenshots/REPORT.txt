@@ -1,0 +1,8 @@
+[OK] connected to offline-mode dedicated server as SkChTest26
+[OK] vanilla skin before: minecraft:textures/entity/player/slim/alex.png
+[OK] /skin set <url> -> body texture skin_changer:textures/generated/skin/a7cdcc97-d45d-4058-9613-c3834ae2e0dd
+[OK] /cape set <url> -> cape texture skin_changer:textures/generated/cape/006aa85f-cfc3-4d86-b9c4-103b667b24b0
+[OK] player head uses the custom skin
+[OK] /skin clear + /cape clear -> body minecraft:textures/entity/player/slim/alex.png, cape none
+[OK] /skin set jeb_ (by name) -> skin_changer:textures/generated/skin/4f336325-7684-4913-9b2a-45d2a70b2dd7
+[OK] Mixin audit passed
