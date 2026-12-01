@@ -45,7 +45,7 @@ public class SkinChangerClientGameTest implements FabricClientGameTest {
 
         try (TestDedicatedServerContext server = context.worldBuilder().createServer(props);
              var connection = server.connect()) {
-            connection.waitForChunksRender();
+            connection.getClientLevel().waitForChunksRender();
             String name = context.computeOnClient(client -> client.getUser().getName());
             ok("connected to offline-mode dedicated server as " + name);
 
@@ -53,7 +53,7 @@ public class SkinChangerClientGameTest implements FabricClientGameTest {
             server.runCommand("weather clear");
             server.runCommand("tp " + name + " 0.5 -60 0.5 0 0");
             context.waitTicks(20);
-            connection.waitForChunksRender();
+            connection.getClientLevel().waitForChunksRender();
             String vanillaBody = bodyPath(context);
             ok("vanilla skin before: " + vanillaBody);
             setCamera(context, CameraType.THIRD_PERSON_FRONT);
