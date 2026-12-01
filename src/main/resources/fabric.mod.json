@@ -1,0 +1,37 @@
+{
+    "schemaVersion": 1,
+    "id": "skin_changer",
+    "version": "${version}",
+    "name": "Skin Changer",
+    "description": "This mod allows you to change your Minecraft server skin on the fly even if it is in offline mode. Unofficial port to Minecraft 26.2 (Fabric API only, no Architectury).",
+    "authors": [
+        "Edoren"
+    ],
+    "contact": {
+        "sources": "https://github.com/edoren/SkinChanger",
+        "homepage": "https://www.curseforge.com/minecraft/mc-mods/skinchanger"
+    },
+    "license": "MIT",
+    "icon": "assets/skin_changer/logo.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "me.edoren.skin_changer.SkinChanger"
+        ],
+        "client": [
+            "me.edoren.skin_changer.client.SkinChangerClient"
+        ]
+    },
+    "mixins": [
+        {
+            "config": "skin_changer.client.mixins.json",
+            "environment": "client"
+        }
+    ],
+    "depends": {
+        "fabricloader": ">=0.19.3",
+        "minecraft": "~26.2",
+        "java": ">=25",
+        "fabric-api": "*"
+    }
+}

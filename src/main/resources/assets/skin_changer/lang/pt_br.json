@@ -1,0 +1,12 @@
+{
+    "commands.skin_changer.skin.loading": "Carregando skin...",
+    "commands.skin_changer.skin.load_failed": "Não foi possível carregar a skin",
+    "commands.skin_changer.skin.load_succeeded": "Skin carregada com sucesso",
+    "commands.skin_changer.skin.removing": "Removendo skin...",
+    "commands.skin_changer.skin.remove_succeeded": "Skin removida com sucesso",
+    "commands.skin_changer.cape.loading": "Carregando capa...",
+    "commands.skin_changer.cape.load_failed": "Não foi possível carregar a capa",
+    "commands.skin_changer.cape.load_succeeded": "Capa carregada com sucesso",
+    "commands.skin_changer.cape.removing": "Removendo capa...",
+    "commands.skin_changer.cape.remove_succeeded": "Capa removida com sucesso"
+}
