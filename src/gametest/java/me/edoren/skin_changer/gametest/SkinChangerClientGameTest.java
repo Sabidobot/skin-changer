@@ -2,7 +2,6 @@ package me.edoren.skin_changer.gametest;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -45,7 +44,7 @@ public class SkinChangerClientGameTest implements FabricClientGameTest {
         props.setProperty("generate-structures", "false");
 
         try (TestDedicatedServerContext server = context.worldBuilder().createServer(props);
-             TestDedicatedServerConnection connection = server.connect()) {
+             var connection = server.connect()) {
             connection.waitForChunksRender();
             String name = context.computeOnClient(client -> client.getUser().getName());
             ok("connected to offline-mode dedicated server as " + name);
