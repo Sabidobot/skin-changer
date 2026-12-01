@@ -20,6 +20,17 @@ loom {
     }
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "skin_changer_gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+        username = "SkChTest26"
+    }
+}
+
 dependencies {
     // 26.x is unobfuscated: no mappings line needed
     minecraft "com.mojang:minecraft:${project.minecraft_version}"

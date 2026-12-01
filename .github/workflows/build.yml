@@ -31,6 +31,26 @@ jobs:
           set -o pipefail
           gradle build --stacktrace --no-daemon 2>&1 | tee ci-out/build.log
 
+      - name: Install headless display
+        if: always()
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+
+      - name: In-game test (real 26.2 client + dedicated server)
+        id: gametest
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          gradle runClientGameTest --stacktrace --no-daemon 2>&1 | tee ci-out/gametest.log
+
+      - name: Collect screenshots
+        if: always()
+        run: |
+          mkdir -p ci-out/screenshots
+          find . -path ./ci-out -prune -o -path '*skin-changer-screenshots*' -type f -print -exec cp {} ci-out/screenshots/ \; || true
+          find . -path ./ci-out -prune -o -path '*/run/*/logs/latest.log' -print -exec cp {} ci-out/client-latest.log \; || true
+
       - name: Dump vanilla signatures (for mixin verification)
         if: always()
         run: bash tools/dump-signatures.sh ci-out/signatures.txt || true
@@ -39,7 +59,7 @@ jobs:
         if: always()
         run: |
           cp build/libs/*.jar ci-out/ 2>/dev/null || true
-          echo "build=${{ steps.build.outcome }} commit=${{ github.sha }}" > ci-out/STATUS
+          echo "build=${{ steps.build.outcome }} gametest=${{ steps.gametest.outcome }} commit=${{ github.sha }}" > ci-out/STATUS
           ls -la ci-out
 
       - uses: actions/upload-artifact@v4
@@ -58,6 +78,6 @@ jobs:
           git add -A && git commit -q -m "CI output for ${{ github.sha }} (${{ steps.build.outcome }})"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-output
 
-      - name: Fail if build failed
-        if: steps.build.outcome != 'success'
+      - name: Fail if build or in-game test failed
+        if: steps.build.outcome != 'success' || steps.gametest.outcome != 'success'
         run: exit 1

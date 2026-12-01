@@ -18,3 +18,4 @@ net/minecraft/server/level/ServerPlayer
 net/minecraft/world/level/storage/LevelResource
 net/minecraft/core/UUIDUtil
 net/minecraft/network/Connection
+net/minecraft/client/Minecraft
