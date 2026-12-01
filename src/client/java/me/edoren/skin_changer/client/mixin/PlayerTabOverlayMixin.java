@@ -6,15 +6,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * Vanilla only draws player heads in the tab list when the connection is encrypted (online-mode server)
- * or the server is local. Offline-mode servers are exactly where this mod is used, so always show heads.
+ * Vanilla only draws player faces in the tab list on online-mode servers
+ * (26.2: {@code ClientPacketListener#onlineMode()} inside {@code extractRenderState}).
+ * Offline-mode servers are exactly where this mod is used, so always show them.
  */
 @Mixin(PlayerTabOverlay.class)
 public abstract class PlayerTabOverlayMixin {
     @ModifyExpressionValue(
-        method = "*",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/network/Connection;isEncrypted()Z"),
-        require = 0
+        method = "extractRenderState",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientPacketListener;onlineMode()Z")
     )
     private boolean skin_changer$alwaysShowHeads(boolean original) {
         return true;
